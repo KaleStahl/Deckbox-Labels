@@ -53,7 +53,9 @@ class Decklist:
         img.save(self.qr_code_path)
 
     def hex_to_color(self, hex_code):
-        hex_code = hex_code.lstrip("#")
+        hex_code = hex_code.strip().lstrip("#")
+        if not hex_code:
+            return colors.white
         r = int(hex_code[0:2], 16) / 255.0
         g = int(hex_code[2:4], 16) / 255.0
         b = int(hex_code[4:6], 16) / 255.0
